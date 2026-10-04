@@ -6,14 +6,18 @@ import { comparisonRows, courses } from "@/data/courses";
 import { curricula, stacks } from "@/data/curriculum";
 import { ButtonLink } from "@/components/ui/Button";
 
-const decisionRows = [
-  comparisonRows.find((row) => row.label === "Purpose"),
-  comparisonRows.find((row) => row.label === "Duration"),
-  comparisonRows.find((row) => row.label === "Software engineering"),
-  comparisonRows.find((row) => row.label === "Architecture"),
-  comparisonRows.find((row) => row.label === "AI"),
-  comparisonRows.find((row) => row.label === "Final output"),
-].filter((row): row is (typeof comparisonRows)[number] => Boolean(row));
+const decisionLabels = [
+  "Purpose",
+  "Duration",
+  "Software engineering",
+  "Architecture",
+  "AI",
+  "Final output",
+] as const;
+
+const decisionRows = decisionLabels.flatMap((label) =>
+  comparisonRows.filter((row) => row.label === label),
+);
 
 export function ProgramCompare() {
   const [open, setOpen] = useState<string | null>(null);
