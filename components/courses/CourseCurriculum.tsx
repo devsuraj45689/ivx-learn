@@ -86,12 +86,17 @@ export function CourseCurriculum({
     [groups],
   );
   const [open, setOpen] = useState<string[]>(firstInGroup);
+  const [openSlug, setOpenSlug] = useState(slug);
   const baseId = useId();
+
+  if (openSlug !== slug) {
+    setOpenSlug(slug);
+    setOpen(firstInGroup);
+  }
 
   useEffect(() => {
     track("curriculum_view", { slug });
-    setOpen(firstInGroup);
-  }, [slug, firstInGroup]);
+  }, [slug]);
 
   const allOpen = open.length === keys.length && keys.length > 0;
 

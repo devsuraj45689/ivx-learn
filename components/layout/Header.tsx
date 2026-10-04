@@ -21,14 +21,9 @@ const activeLinkClass =
 export function Header() {
   const { open, setOpen } = useMobileNav();
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const { pathname, sectionId } = useNavLocation();
   const applyActive = isNavItemActive("/apply", pathname, sectionId);
   const talkActive = isNavItemActive("/talk", pathname, sectionId);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -120,7 +115,7 @@ export function Header() {
         </div>
       </header>
 
-      {mounted && open
+      {open
         ? createPortal(
             <div
               id="mobile-nav"
