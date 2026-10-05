@@ -41,20 +41,20 @@ export default function TalkPage() {
           instead.
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ButtonLink href={`mailto:${site.email}`} variant="secondary" size="lg">
+            <EmailIcon />
+            Email {site.email}
+          </ButtonLink>
           {whatsappReady ? (
             <WhatsAppLink
               eventSource="talk_page"
               message="Hi IVX Learn — I have a question about the programs and would like to talk on WhatsApp."
               size="lg"
             >
-              Message on WhatsApp
+              Talk with us on WhatsApp
             </WhatsAppLink>
           ) : null}
-          <ButtonLink href={`mailto:${site.email}`} variant="secondary">
-            <EmailIcon />
-            Email {site.email}
-          </ButtonLink>
         </div>
 
         <h2 className="type-h3 mt-14 tracking-tight">What people usually ask</h2>
@@ -69,7 +69,7 @@ export default function TalkPage() {
           ))}
         </ul>
 
-        <p className="card-shadow mt-10 rounded-2xl border border-line bg-elevated p-5 text-base leading-7 text-muted">
+        <p className="lift-card mt-10 rounded-2xl border border-line bg-elevated p-5 text-base leading-7 text-muted">
           Ready to join?{" "}
           <Link href="/apply" className="text-paper underline decoration-accent underline-offset-4">
             Apply for the Founding Cohort

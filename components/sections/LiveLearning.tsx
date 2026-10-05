@@ -45,7 +45,7 @@ export function LiveLearning() {
       </p>
       <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {liveSession.map((block) => (
-          <li key={block.label} className="rounded-2xl border border-line bg-elevated p-4">
+          <li key={block.label} className="lift-card rounded-2xl border border-line bg-elevated p-4">
             <p className="font-mono text-2xl font-semibold tracking-tight text-accent">{block.minutes}</p>
             <p className="type-fine mt-1 text-muted">minutes</p>
             <p className="type-meta mt-3 text-paper">{block.label}</p>

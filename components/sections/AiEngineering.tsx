@@ -26,7 +26,7 @@ export function AiEngineering() {
       <ol className="mt-10 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {aiWorkflow.map((step, i) => (
           <li key={step} className="flex min-w-0 flex-1 items-center gap-2 sm:min-w-[7.5rem]">
-            <div className="w-full rounded-2xl border border-line bg-elevated px-3 py-4 text-center">
+            <div className="lift-card w-full rounded-2xl border border-line bg-elevated px-3 py-4 text-center">
               <p className="font-mono type-fine text-accent">{String(i + 1).padStart(2, "0")}</p>
               <p className="type-meta mt-2 text-paper">{step}</p>
             </div>
@@ -40,7 +40,7 @@ export function AiEngineering() {
       </ol>
       <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {aiTopics.map((topic) => (
-          <li key={topic} className="type-sub rounded-xl border border-line bg-elevated px-4 py-3">
+          <li key={topic} className="lift-card type-sub rounded-xl border border-line bg-elevated px-4 py-3">
             {topic}
           </li>
         ))}

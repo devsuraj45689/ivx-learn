@@ -42,7 +42,7 @@ function StackGrid({ groups }: { groups: readonly StackGroup[] }) {
   return (
     <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
       {groups.map((group) => (
-        <div key={group.label} className="rounded-xl border border-line bg-elevated p-4">
+        <div key={group.label} className="lift-card rounded-xl border border-line bg-elevated p-4">
           <p className="type-meta text-paper">{group.label}</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {stackTokens(group.items).map((item) => (

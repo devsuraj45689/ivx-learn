@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyCta } from "@/components/layout/MobileStickyCta";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { NavLocationProvider } from "@/lib/nav";
 import { MobileNavProvider } from "@/lib/mobile-nav";
 import { PageView } from "@/components/analytics/PageView";
@@ -24,6 +25,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
         <Footer />
         <MobileStickyCta />
+        <ScrollToTop />
       </MobileNavProvider>
     </NavLocationProvider>
   );

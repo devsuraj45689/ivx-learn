@@ -15,7 +15,7 @@ export function WhoItsFor() {
         {personas.map((persona, index) => (
           <li
             key={persona.title}
-            className={`rounded-2xl border border-line bg-elevated p-6 ${
+            className={`lift-card rounded-2xl border border-line bg-elevated p-6 ${
               index === 3 ? "lg:[grid-column:2/span_2]" : "lg:col-span-2"
             }`}
           >
@@ -27,7 +27,7 @@ export function WhoItsFor() {
           </li>
         ))}
       </ul>
-      <div className="mt-8 rounded-2xl border border-warning/40 bg-warning/10 p-6">
+      <div className="lift-card mt-8 rounded-2xl border border-warning/40 bg-warning/10 p-6">
         <h3 className="type-h3 tracking-tight">This may not be for you if:</h3>
         <ul className="type-sub mt-4 grid gap-2 text-paper sm:grid-cols-2">
           {notForYou.map((item) => (

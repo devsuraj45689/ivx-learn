@@ -7,7 +7,7 @@ export function Transformation() {
       <Eyebrow>The shift</Eyebrow>
       <SectionHeading>From implementing features to shipping a product.</SectionHeading>
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-error/35 bg-error/10 p-6">
+        <div className="lift-card rounded-2xl border border-error/35 bg-error/10 p-6">
           <p className="kicker text-error">Before</p>
           <h3 className="type-h3 mt-2 tracking-tight">Building features in isolation</h3>
           <ul className="mt-5 space-y-3">
@@ -19,7 +19,7 @@ export function Transformation() {
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border border-accent/35 bg-accent-soft p-6">
+        <div className="lift-card rounded-2xl border border-accent/35 bg-accent-soft p-6">
           <p className="kicker text-accent">After the cohort</p>
           <h3 className="type-h3 mt-2 tracking-tight">Shipping a complete product</h3>
           <ul className="mt-5 space-y-3">

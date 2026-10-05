@@ -1,8 +1,8 @@
 "use client";
 
-import { getWhatsAppUrl, whatsappUnavailable } from "@/lib/whatsapp";
+import { getWhatsAppUrl, openWhatsApp, whatsappUnavailable } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
-import { ButtonLink, type ButtonSize, type ButtonVariant } from "@/components/ui/Button";
+import { buttonClassName, type ButtonSize, type ButtonVariant } from "@/components/ui/Button";
 
 export function WhatsAppIcon({ className = "size-[1.15rem]" }: { className?: string }) {
   return (
@@ -19,6 +19,7 @@ export function WhatsAppLink({
   variant = "whatsapp",
   size = "md",
   eventSource,
+  ariaLabel,
 }: {
   message?: string;
   children: React.ReactNode;
@@ -26,23 +27,28 @@ export function WhatsAppLink({
   variant?: ButtonVariant;
   size?: ButtonSize;
   eventSource: string;
+  ariaLabel?: string;
 }) {
   const href = getWhatsAppUrl(message);
-  const onClick = href
-    ? () => track("whatsapp_click", { source: eventSource })
-    : () => track("whatsapp_click", { source: eventSource, reason: "talk_page" });
 
   return (
-    <ButtonLink
+    <a
       href={href ?? "/talk"}
-      variant={variant}
-      size={size}
-      className={className}
-      onClick={onClick}
+      className={buttonClassName({ variant, size, className })}
+      aria-label={ariaLabel}
+      onClick={(event) => {
+        track("whatsapp_click", {
+          source: eventSource,
+          ...(href ? {} : { reason: "talk_page" }),
+        });
+        if (!href) return;
+        event.preventDefault();
+        openWhatsApp(message);
+      }}
     >
       {variant === "whatsapp" ? <WhatsAppIcon /> : null}
       {children}
-    </ButtonLink>
+    </a>
   );
 }
 

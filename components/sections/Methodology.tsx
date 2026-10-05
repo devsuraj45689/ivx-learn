@@ -13,7 +13,7 @@ export function Methodology() {
       </p>
       <ol className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
         {methodology.map((step) => (
-          <li key={step.n} className="rounded-2xl border border-line bg-elevated p-4">
+          <li key={step.n} className="lift-card rounded-2xl border border-line bg-elevated p-4">
             <div className="flex items-center justify-between text-accent">
               <span className="lift-mark">
                 <StepIcon name={step.icon} />

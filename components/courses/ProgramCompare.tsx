@@ -130,7 +130,7 @@ export function ProgramCompare() {
 
 function CompareCard({ label, saas, engineer }: { label: string; saas: string; engineer: string }) {
   return (
-    <div className="rounded-xl border border-line bg-elevated p-5">
+    <div className="lift-card rounded-xl border border-line bg-elevated p-5">
       <p className="type-meta">{label}</p>
       <p className="type-body mt-3 text-muted">
         <span className="text-paper">30-day:</span> {saas}

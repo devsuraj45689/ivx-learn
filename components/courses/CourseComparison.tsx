@@ -41,7 +41,7 @@ export function CourseComparison() {
       <div className="mt-8 space-y-4 md:hidden">
         <p className="pill w-fit border-accent/40 bg-accent-soft text-accent">90-day · Deeper path</p>
         {comparisonRows.map((row) => (
-          <div key={row.label} className="rounded-xl border border-line bg-elevated p-5">
+          <div key={row.label} className="lift-card rounded-xl border border-line bg-elevated p-5">
             <p className="type-meta">{row.label}</p>
             <p className="type-body mt-3 text-muted">
               <span className="text-paper">30-day:</span> {row.saas}

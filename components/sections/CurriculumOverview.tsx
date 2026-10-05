@@ -14,7 +14,7 @@ export function CurriculumOverview() {
       </p>
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         {courses.map((course) => (
-          <article key={course.slug} className="rounded-2xl border border-line bg-elevated p-6">
+          <article key={course.slug} className="lift-card rounded-2xl border border-line bg-elevated p-6">
             <p className="kicker text-accent">
               {course.duration}
               {course.positioning ? ` · ${course.positioning}` : ""}

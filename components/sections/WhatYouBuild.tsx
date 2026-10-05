@@ -36,7 +36,7 @@ function Path({
   steps: readonly string[];
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-elevated p-6">
+    <div className="lift-card rounded-2xl border border-line bg-elevated p-6">
       <h3 className="type-h3">{title}</h3>
       <p className="type-sub mt-2 text-muted">{lede}</p>
       <ol className="mt-5 space-y-2">

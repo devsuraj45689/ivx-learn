@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { navItems, applyCta, programLinks, site } from "@/data/site";
@@ -15,6 +15,8 @@ import { ThemePicker } from "@/components/layout/ThemePicker";
 
 const linkClass =
   "relative py-1 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+const mobileLinkClass =
+  "mobile-nav-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const activeLinkClass =
   "text-accent after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-accent";
 
@@ -146,7 +148,7 @@ export function Header() {
               </div>
               <div className="mobile-nav-drawer-body px-5 py-6">
                 <nav className="flex flex-col gap-4 text-lg" aria-label="Mobile">
-                  <ActiveLink href="/courses" onClick={close} className="text-paper" activeClassName="text-accent">
+                  <ActiveLink href="/courses" onClick={close} className={mobileLinkClass} activeClassName="text-accent">
                     Programs
                   </ActiveLink>
                   <ul className="flex flex-col gap-3 border-l border-line pl-4 text-base">
@@ -155,7 +157,7 @@ export function Header() {
                         <ActiveLink
                           href={item.href}
                           onClick={close}
-                          className="text-paper"
+                          className={mobileLinkClass}
                           activeClassName="text-accent"
                         >
                           {item.label}
@@ -168,7 +170,7 @@ export function Header() {
                       key={item.href}
                       href={item.href}
                       onClick={close}
-                      className="text-paper"
+                      className={mobileLinkClass}
                       activeClassName="text-accent"
                     >
                       {item.label}
@@ -220,16 +222,69 @@ export function Header() {
 }
 
 function ProgramsMenu() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const openRef = useRef(false);
+  const pinned = useRef(false);
+  const dismissed = useRef(false);
+  const enteredAt = useRef(0);
   const [open, setOpen] = useState(false);
 
+  const setMenu = (next: boolean) => {
+    openRef.current = next;
+    setOpen(next);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => {
+      pinned.current = false;
+      dismissed.current = false;
+      setMenu(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) close();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <div className="programs-menu relative">
+    <div
+      ref={rootRef}
+      className="programs-menu relative"
+      onMouseEnter={() => {
+        enteredAt.current = performance.now();
+        if (!dismissed.current) setMenu(true);
+      }}
+      onMouseLeave={() => {
+        dismissed.current = false;
+        if (!pinned.current) setMenu(false);
+      }}
+    >
       <button
         type="button"
         className={`${linkClass} inline-flex min-h-11 items-center gap-1`}
         aria-expanded={open}
         aria-haspopup="true"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          const justEntered = performance.now() - enteredAt.current < 400;
+          if (pinned.current || (openRef.current && !justEntered)) {
+            pinned.current = false;
+            dismissed.current = true;
+            setMenu(false);
+            return;
+          }
+          pinned.current = true;
+          dismissed.current = false;
+          setMenu(true);
+        }}
       >
         Programs
         <span aria-hidden className="text-muted">
@@ -242,7 +297,11 @@ function ProgramsMenu() {
       >
         <ActiveLink
           href="/courses"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            pinned.current = false;
+            dismissed.current = false;
+            setMenu(false);
+          }}
           className="block rounded-lg px-3 py-2 text-paper hover:bg-ink"
           activeClassName="text-accent"
         >
@@ -252,7 +311,11 @@ function ProgramsMenu() {
           <ActiveLink
             key={item.href}
             href={item.href}
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              pinned.current = false;
+              dismissed.current = false;
+              setMenu(false);
+            }}
             className="block rounded-lg px-3 py-2 text-paper hover:bg-ink"
             activeClassName="text-accent"
           >

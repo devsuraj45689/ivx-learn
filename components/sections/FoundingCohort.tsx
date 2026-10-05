@@ -41,7 +41,7 @@ export function FoundingCohort({ highlighted = false }: { highlighted?: boolean 
                 {foundingCohort.map((item) => (
                   <li
                     key={item}
-                    className="type-sub rounded-xl border border-white/25 bg-white/10 px-4 py-3"
+                    className="lift-card type-sub rounded-xl border border-white/25 bg-white/10 px-4 py-3"
                     style={{ color: "#F4F1EA" }}
                   >
                     {item}
@@ -74,7 +74,7 @@ export function FoundingCohort({ highlighted = false }: { highlighted?: boolean 
       </p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {foundingCohort.map((item) => (
-          <li key={item} className="type-sub rounded-xl border border-line bg-elevated px-4 py-3">
+          <li key={item} className="lift-card type-sub rounded-xl border border-line bg-elevated px-4 py-3">
             {item}
           </li>
         ))}

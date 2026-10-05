@@ -12,7 +12,7 @@ export function Skills() {
       </p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {learningSkills.map((skill, index) => (
-          <li key={skill.title} className="rounded-2xl border border-line bg-elevated p-5">
+          <li key={skill.title} className="lift-card rounded-2xl border border-line bg-elevated p-5">
             <p className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</p>
             <h3 className="type-h3 mt-2">{skill.title}</h3>
             <p className="type-sub mt-2 text-muted">{skill.body}</p>

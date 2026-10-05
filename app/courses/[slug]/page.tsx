@@ -90,7 +90,7 @@ export default async function CoursePage({ params }: Props) {
               ))}
             </div>
             <p className="type-sub mt-4 max-w-xl text-muted">{course.level}</p>
-            <div className="mt-6 max-w-xl rounded-2xl border border-line bg-elevated p-5">
+            <div className="lift-card mt-6 max-w-xl rounded-2xl border border-line bg-elevated p-5">
               <p className="type-meta text-paper">Before you apply</p>
               <ul className="type-sub mt-3 space-y-2 text-muted">
                 <li>Some programming or web experience. This is not a first lesson in coding.</li>
@@ -149,7 +149,7 @@ export default async function CoursePage({ params }: Props) {
         {is90 ? <p className="type-sub mt-3 max-w-2xl text-muted">{outcomes90Intro}</p> : null}
         <div className={`mt-8 grid gap-4 sm:grid-cols-2 ${is90 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
           {outcomeGroups.map((group) => (
-            <div key={group.title} className="rounded-2xl border border-line bg-elevated p-5">
+            <div key={group.title} className="lift-card rounded-2xl border border-line bg-elevated p-5">
               <h3 className="type-h3 tracking-tight">{group.title}</h3>
               <ul className="type-sub mt-4 space-y-2 text-muted">
                 {group.items.map((item) => (
@@ -166,7 +166,7 @@ export default async function CoursePage({ params }: Props) {
         <p className="type-sub mt-3 max-w-2xl text-muted">Artifacts from the product you build in this program.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {deliverables.map((item) => (
-            <article key={item.title} className="rounded-2xl border border-line bg-elevated p-5">
+            <article key={item.title} className="lift-card rounded-2xl border border-line bg-elevated p-5">
               <span className="inline-flex size-10 items-center justify-center rounded-full border border-accent/40 bg-accent-soft text-accent">
                 <StepIcon name={artifactIcon(item.title)} className="size-5" />
               </span>
@@ -191,7 +191,7 @@ export default async function CoursePage({ params }: Props) {
       <Section className="border-t border-line">
         <SectionHeading>Cohort format</SectionHeading>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-elevated p-5 sm:col-span-2">
+          <div className="lift-card rounded-2xl border border-line bg-elevated p-5 sm:col-span-2">
             <p className="type-meta text-paper">Pricing</p>
             <p className="type-body mt-2 text-paper">{pricingNote}</p>
             <p className="type-sub mt-2 text-muted">
@@ -200,19 +200,19 @@ export default async function CoursePage({ params }: Props) {
               confirmation, in writing.
             </p>
           </div>
-          <div className="rounded-2xl border border-line bg-elevated p-5">
+          <div className="lift-card rounded-2xl border border-line bg-elevated p-5">
             <p className="type-meta text-paper">Start</p>
             <p className="type-sub mt-2 text-muted">{course.batch.start}</p>
           </div>
-          <div className="rounded-2xl border border-line bg-elevated p-5">
+          <div className="lift-card rounded-2xl border border-line bg-elevated p-5">
             <p className="type-meta text-paper">Schedule</p>
             <p className="type-sub mt-2 text-muted">{course.batch.schedule}</p>
           </div>
-          <div className="rounded-2xl border border-line bg-elevated p-5">
+          <div className="lift-card rounded-2xl border border-line bg-elevated p-5">
             <p className="type-meta text-paper">Build time</p>
             <p className="type-sub mt-2 text-muted">{course.batch.weeklyCommitment}</p>
           </div>
-          <div className="rounded-2xl border border-line bg-elevated p-5">
+          <div className="lift-card rounded-2xl border border-line bg-elevated p-5">
             <p className="type-meta text-paper">Batch size</p>
             <p className="type-sub mt-2 text-muted">{course.batch.size}</p>
           </div>

@@ -49,7 +49,7 @@ export function Instructor({ embedded = false }: { embedded?: boolean }) {
               ))}
             </ul>
           ) : null}
-          <div className="mt-6 rounded-xl border border-line bg-elevated p-4">
+          <div className="lift-card mt-6 rounded-xl border border-line bg-elevated p-4">
             <p className="type-sub text-muted">Want the instructor profile before you apply?</p>
             <div className="mt-3">
               <WhatsAppLink
