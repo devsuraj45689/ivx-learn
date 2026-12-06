@@ -124,6 +124,13 @@ export function Footer() {
               </FooterLink>
             </li>
           ) : null}
+          {site.telegram ? (
+            <li>
+              <FooterLink href={site.telegram} external>
+                Telegram
+              </FooterLink>
+            </li>
+          ) : null}
           <li>
             <a href={`mailto:${site.email}`} className="footer-link inline-flex min-h-10 items-center">
               {site.email}

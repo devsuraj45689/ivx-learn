@@ -6,12 +6,14 @@ export type AnalyticsEvent =
   | "course_cta_click"
   | "program_selected"
   | "whatsapp_click"
+  | "telegram_click"
   | "apply_click"
   | "application_started"
   | "application_submitted"
   | "application_failed"
   | "enrollment_intent"
-  | "enquiry_view";
+  | "enquiry_view"
+  | "join_view";
 
 declare global {
   interface Window {

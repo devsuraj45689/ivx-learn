@@ -10,6 +10,9 @@ export const site = {
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
   github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "",
   portfolio: process.env.NEXT_PUBLIC_PORTFOLIO_URL ?? "",
+  telegram:
+    process.env.NEXT_PUBLIC_TELEGRAM_URL || "https://t.me/+1c-uFvhOsY04YzRl",
+  telegramUsername: process.env.NEXT_PUBLIC_TELEGRAM_USERNAME ?? "",
   instructorName: process.env.NEXT_PUBLIC_INSTRUCTOR_NAME ?? "",
   instructorPhoto: process.env.NEXT_PUBLIC_INSTRUCTOR_PHOTO ?? "",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",

@@ -14,6 +14,7 @@ const pageLabels: Record<string, string> = {
   "/apply": "Apply",
   "/apply/success": "Apply success",
   "/talk": "Talk to us",
+  "/join": "Join",
   "/privacy": "Privacy",
   "/terms": "Terms",
   "/refund": "Refund",
@@ -28,12 +29,14 @@ const eventLabels: Record<string, string> = {
   course_cta_click: "Program card button",
   program_selected: "Program chosen on the form",
   whatsapp_click: "Talk to us",
+  telegram_click: "Join on Telegram",
   apply_click: "Apply button",
   application_started: "Apply form opened",
   application_submitted: "Apply form submitted",
   application_failed: "Apply form error",
   enrollment_intent: "Apply page opened",
   enquiry_view: "Talk page opened",
+  join_view: "Join page opened",
 };
 
 function labelFor(key: string) {
