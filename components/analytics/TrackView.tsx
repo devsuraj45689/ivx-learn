@@ -7,7 +7,7 @@ export function TrackView({
   event,
   slug,
 }: {
-  event: "course_view" | "enrollment_intent" | "enquiry_view";
+  event: "course_view" | "enrollment_intent" | "enquiry_view" | "join_view";
   slug?: string;
 }) {
   useEffect(() => {

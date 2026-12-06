@@ -15,16 +15,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return <div className="flex min-h-dvh flex-1 flex-col">{children}</div>;
   }
 
+  const focusedLead = pathname === "/join";
+
   return (
     <NavLocationProvider>
       <MobileNavProvider>
         <PageView />
         <Header />
-        <main id="main" className="flex-1 pb-24 xl:pb-0">
+        <main id="main" className={focusedLead ? "flex-1" : "flex-1 pb-24 xl:pb-0"}>
           {children}
         </main>
         <Footer />
-        <MobileStickyCta />
+        {focusedLead ? null : <MobileStickyCta />}
         <ScrollToTop />
       </MobileNavProvider>
     </NavLocationProvider>

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/courses",
     "/apply",
     "/talk",
+    "/join",
     "/about",
     "/curriculum",
     "/faq",

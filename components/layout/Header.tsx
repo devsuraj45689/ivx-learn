@@ -227,12 +227,23 @@ function ProgramsMenu() {
   const pinned = useRef(false);
   const dismissed = useRef(false);
   const enteredAt = useRef(0);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [open, setOpen] = useState(false);
 
+  const clearCloseTimer = () => {
+    if (closeTimer.current !== null) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
   const setMenu = (next: boolean) => {
+    if (!next) clearCloseTimer();
     openRef.current = next;
     setOpen(next);
   };
+
+  useEffect(() => clearCloseTimer, []);
 
   useEffect(() => {
     if (!open) return;
@@ -260,12 +271,18 @@ function ProgramsMenu() {
       ref={rootRef}
       className="programs-menu relative"
       onMouseEnter={() => {
+        clearCloseTimer();
         enteredAt.current = performance.now();
         if (!dismissed.current) setMenu(true);
       }}
       onMouseLeave={() => {
         dismissed.current = false;
-        if (!pinned.current) setMenu(false);
+        if (pinned.current) return;
+        clearCloseTimer();
+        closeTimer.current = setTimeout(() => {
+          closeTimer.current = null;
+          if (!pinned.current) setMenu(false);
+        }, 220);
       }}
     >
       <button
@@ -293,24 +310,11 @@ function ProgramsMenu() {
       </button>
       <div
         data-open={open ? "true" : "false"}
-        className="programs-panel invisible absolute top-full left-0 z-20 mt-3 min-w-64 rounded-xl border border-line bg-elevated p-2 opacity-0 shadow-lg transition"
+        className="programs-panel invisible absolute top-full left-0 z-20 pt-3 opacity-0 transition"
       >
-        <ActiveLink
-          href="/courses"
-          onClick={() => {
-            pinned.current = false;
-            dismissed.current = false;
-            setMenu(false);
-          }}
-          className="block rounded-lg px-3 py-2 text-paper hover:bg-ink"
-          activeClassName="text-accent"
-        >
-          All programs
-        </ActiveLink>
-        {programLinks.map((item) => (
+        <div className="min-w-64 rounded-xl border border-line bg-elevated p-2 shadow-lg">
           <ActiveLink
-            key={item.href}
-            href={item.href}
+            href="/courses"
             onClick={() => {
               pinned.current = false;
               dismissed.current = false;
@@ -319,9 +323,24 @@ function ProgramsMenu() {
             className="block rounded-lg px-3 py-2 text-paper hover:bg-ink"
             activeClassName="text-accent"
           >
-            {item.label}
+            All programs
           </ActiveLink>
-        ))}
+          {programLinks.map((item) => (
+            <ActiveLink
+              key={item.href}
+              href={item.href}
+              onClick={() => {
+                pinned.current = false;
+                dismissed.current = false;
+                setMenu(false);
+              }}
+              className="block rounded-lg px-3 py-2 text-paper hover:bg-ink"
+              activeClassName="text-accent"
+            >
+              {item.label}
+            </ActiveLink>
+          ))}
+        </div>
       </div>
     </div>
   );

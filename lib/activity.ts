@@ -13,6 +13,7 @@ const pages = [
   "/apply",
   "/apply/success",
   "/talk",
+  "/join",
   "/privacy",
   "/terms",
   "/refund",
@@ -26,12 +27,14 @@ const events = [
   "course_cta_click",
   "program_selected",
   "whatsapp_click",
+  "telegram_click",
   "apply_click",
   "application_started",
   "application_submitted",
   "application_failed",
   "enrollment_intent",
   "enquiry_view",
+  "join_view",
 ] as const;
 
 const details = [
@@ -46,6 +49,7 @@ const details = [
   "footer",
   "mobile_sticky",
   "talk_page",
+  "join_page",
   "comparison",
   "apply_success",
   "faq",
